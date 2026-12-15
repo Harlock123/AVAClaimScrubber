@@ -74,13 +74,13 @@ public sealed class CodeSetTests
 
     /// <summary>Downloads the real code sets (CLAIMS_LIVE_DOWNLOADS=1), and checks the samples against them. Off by default: it uses the network.</summary>
     [Fact]
-    public void The_real_code_sets_download_and_check_the_samples()
+    public async Task The_real_code_sets_download_and_check_the_samples()
     {
         if (Environment.GetEnvironmentVariable("CLAIMS_LIVE_DOWNLOADS") != "1") return;
         var folder = Directory.CreateTempSubdirectory("claims-live-").FullName;
         using var http = new HttpClient();
         http.DefaultRequestHeaders.UserAgent.ParseAdd("AVAClaimScrubber/1.0");
-        var said = Updater.UpdateAll(folder, http, new DateOnly(2026, 11, 24)).GetAwaiter().GetResult();
+        var said = await Updater.UpdateAll(folder, http, new DateOnly(2026, 11, 24));
         Assert.All(said, s => Assert.DoesNotContain("couldn't", s));
         var sets = CodeSets.Load(folder);
         Assert.True(sets.Icd!.Count > 70_000);

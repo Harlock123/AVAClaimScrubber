@@ -111,7 +111,7 @@ public sealed partial class MainWindow : Window
 
         AddHandler(DragDrop.DropEvent, (_, e) =>
         {
-            foreach (var f in e.Data.GetFiles() ?? []) if (f.TryGetLocalPath() is { } p) Open(p);
+            foreach (var f in e.DataTransfer.TryGetFiles() ?? []) if (f.TryGetLocalPath() is { } p) Open(p);
         });
         DragDrop.SetAllowDrop(this, true);
         ShowBatchPanel();

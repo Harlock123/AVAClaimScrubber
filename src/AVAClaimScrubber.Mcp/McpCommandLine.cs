@@ -39,6 +39,9 @@ public static class McpCommandLine
                          Serve HTTPS with this certificate and private key (PEM files).
 
         AVAClaimScrubber --deidentify INPUT OUTPUT   writes de-identified copies of a file or a folder, and exits.
+        AVAClaimScrubber install-desktop             Linux: adds the program to the app launcher, with its icon
+                                                     (~/.local/share/applications); again after moving it.
+        AVAClaimScrubber uninstall-desktop           Linux: takes it out again.
         """;
 
     /// <summary>The network door's port unless another is given.</summary>

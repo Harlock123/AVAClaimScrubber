@@ -124,6 +124,13 @@ CLAIMS_LIVE_SERVER=http://localhost:11434 CLAIMS_LIVE_MODEL=qwen3:1.7b dotnet te
 - **No real model, keys or user settings in tests.** `AgentSettingsIsolation` points `AgentSettings.FolderOverride`
   at a temporary folder; chat tests answer from the fake servers.
 - **Dates are checked as of the batch's creation (BHT04)**, not today, so a file checks the same whenever it's checked.
+- **The icon** is drawn in `src/AVAClaimScrubber/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg` for 16 to 24 px),
+  in the same look as AVAEligibility's and AVARemittance's; run `make-icons.sh` beside them after changing either and
+  commit the `.ico`, `.png` and `.icns` it writes. Every window gets the icon from a style in `App.cs`, so new windows
+  need nothing. On macOS the build (`build.yml`, on Linux) puts everything published in
+  `AVAClaimScrubber.app/Contents/MacOS` with `packaging/macos/Info.plist` (its version follows
+  `Directory.Build.props`'s); on Linux, `AVAClaimScrubber install-desktop` (`DesktopEntry.cs`, run by `Program` before
+  any window) writes a desktop entry whose `StartupWMClass` is the window's X11 class, `AVAClaimScrubber`.
 - **No real claims in the repository.** Every person, member, provider, NPI and tax ID in the samples is invented.
 
 ## Making a change

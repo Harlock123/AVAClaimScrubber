@@ -21,8 +21,21 @@ otherwise. See [AI: the chat and agents](#ai-the-chat-and-agents).
 ## Download
 
 Builds for Windows, macOS and Linux (Intel/AMD and ARM) are on the
-[releases page](https://github.com/Harlock123/AVAClaimScrubber/releases). Unzip or untar and run `AVAClaimScrubber`
-(`AVAClaimScrubber.exe` on Windows); nothing else needs installing.
+[releases page](https://github.com/Harlock123/AVAClaimScrubber/releases). Unzip or untar, then (nothing else needs
+installing):
+
+- **Windows:** run `AVAClaimScrubber.exe`.
+- **macOS:** open `AVAClaimScrubber.app` (drag it to Applications if you like). It isn't signed with a developer
+  certificate, so the first time, right-click it and choose Open (or run `xattr -dr com.apple.quarantine
+  AVAClaimScrubber.app`).
+- **Linux:** run `./AVAClaimScrubber`. To put it in the app launcher (Omarchy's included) with its icon, run
+  `./AVAClaimScrubber install-desktop` once; again if you move the program, and `./AVAClaimScrubber uninstall-desktop`
+  takes it out. It writes `~/.local/share/applications/avaclaimscrubber.desktop` and the icon, and needs no root.
+
+**The icon**, a claim form under a magnifier that has found it clean, is drawn in
+`src/AVAClaimScrubber/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg`, simpler, for 16 to 24 px); `make-icons.sh`
+beside them renders `AppIcon.ico` (the Windows .exe's, and every window's), `AppIcon.png` (the Linux desktop entry's)
+and `AppIcon.icns` (the macOS app's). It shares its look with AVA Eligibility's and AVA Remittance's.
 
 ## What it checks
 
@@ -208,6 +221,7 @@ rules from denials (or from weeks of remittances, a pack for each payer), look u
 AVAClaimScrubber [files…] [--real | --deidentify]   # open and check files; what agents see
 AVAClaimScrubber --mcp [--attach] [--root FOLDER] [--real | --deidentify] [--http PORT …]
 AVAClaimScrubber --deidentify INPUT OUTPUT          # de-identified copies of a file or a folder
+AVAClaimScrubber install-desktop                    # Linux: add it to the app launcher (uninstall-desktop: take it out)
 ```
 
 ## Samples
