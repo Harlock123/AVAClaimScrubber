@@ -25,9 +25,11 @@ Builds for Windows, macOS and Linux (Intel/AMD and ARM) are on the
 installing):
 
 - **Windows:** run `AVAClaimScrubber.exe`.
-- **macOS:** open `AVAClaimScrubber.app` (drag it to Applications if you like). It isn't signed with a developer
-  certificate, so the first time, right-click it and choose Open (or run `xattr -dr com.apple.quarantine
-  AVAClaimScrubber.app`).
+- **macOS:** open `AVAClaimScrubber.app` (drag it to Applications if you like). It isn't signed with an Apple
+  developer ID, so the first time macOS won't open it: choose **Done**, then in **System Settings › Privacy &
+  Security** scroll down to the note about AVAClaimScrubber and click **Open Anyway**. If macOS says instead that the
+  app "is damaged", it isn't: run `xattr -dr com.apple.quarantine AVAClaimScrubber.app` once in Terminal, in the
+  folder it is in.
 - **Linux:** run `./AVAClaimScrubber`. To put it in the app launcher (Omarchy's included) with its icon, run
   `./AVAClaimScrubber install-desktop` once; again if you move the program, and `./AVAClaimScrubber uninstall-desktop`
   takes it out. It writes `~/.local/share/applications/avaclaimscrubber.desktop` and the icon, and needs no root.
@@ -36,6 +38,8 @@ installing):
 `src/AVAClaimScrubber/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg`, simpler, for 16 to 24 px); `make-icons.sh`
 beside them renders `AppIcon.ico` (the Windows .exe's, and every window's), `AppIcon.png` (the Linux desktop entry's)
 and `AppIcon.icns` (the macOS app's). It shares its look with AVA Eligibility's and AVA Remittance's.
+
+`AVAClaimScrubber --version` (or `-v`) prints the name and version and opens no window.
 
 ## What it checks
 
